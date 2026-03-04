@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Cintaku ❤️</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    text-align:center;
+    overflow:hidden;
+    color:white;
+}
+
+/* HALAMAN AWAL */
+#cover {
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#ff4e78;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:10;
+}
+
+#cover button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    background:white;
+    color:#ff4e78;
+    cursor:pointer;
+}
+
+/* SURAT */
+.letter {
+    width:90%;
+    max-width:500px;
+    margin:100px auto;
+    background:white;
+    color:#333;
+    padding:30px;
+    border-radius:20px;
+    transform:scale(0);
+    transition:0.8s;
+}
+
+.letter.open {
+    transform:scale(1);
+}
+
+/* FOTO */
+.photo {
+    width:200px;
+    height:200px;
+    margin:20px auto;
+    border-radius:50%;
+    overflow:hidden;
+    border:5px solid #ff7eb3;
+}
+
+.photo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* HATI JATUH */
+.heart {
+    position:fixed;
+    top:-10px;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{ transform:translateY(110vh);}
+}
+
+/* KEMBANG API */
+.firework {
+    position:fixed;
+    width:5px;
+    height:5px;
+    background:yellow;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    to{
+        transform:scale(15);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="cover">
+    <h2>Aku Punya Hadiah Untukmu ❤️</h2>
+    <button onclick="openLetter()">Buka Sekarang</button>
+</div>
+
+<div class="letter" id="letter">
+    <h2>Selamat Ulang Tahun Sayang 🎂</h2>
+
+    <div class="photo">
+        <!-- GANTI FOTO -->
+        <img src="foto.jpg">
+    </div>
+
+    <p>
+Selamat ulang tahun ya, sayang ❤️
+
+Aku cuma mau bilang, aku bersyukur banget kamu lahir ke dunia ini. Karena kalau kamu nggak ada, mungkin hidupku nggak akan seindah sekarang. Sejak kenal kamu, semuanya terasa beda. Lebih berwarna, lebih hangat, dan entah kenapa lebih tenang. Aku suka caramu tertawa, caramu cerita panjang lebar tentang hal-hal kecil, bahkan caramu ngambek yang kadang bikin gemas. Kamu itu bukan cuma pacarku, kamu sudah jadi bagian penting dari hidupku. Di umur kamu yang sekarang, aku cuma berharap kamu selalu bahagia. Semoga semua yang kamu impikan pelan-pelan tercapai. Semoga kamu selalu diberi kesehatan, rezeki yang lancar, dan hati yang kuat menghadapi apa pun. Terima kasih sudah sabar sama aku. Terima kasih sudah tetap milih aku setiap hari. Aku mungkin nggak selalu pandai ngomong romantis, tapi satu hal yang pasti: aku sayang banget sama kamu. Dan aku ingin terus ada di samping kamu, nemenin kamu tumbuh, bermimpi, dan mencapai semua yang kamu mau. Selamat ulang tahun, cintaku❤️. Semoga tahun ini jadi tahun yang penuh cerita indah — dan semoga aku tetap ada di setiap cerita itu 🤍
+
+    </p>
+
+    <p>
+        Sekarang kamu berusia <span id="age"></span> tahun.
+        Semoga semua impianmu tercapai dan aku tetap jadi bagian dari masa depanmu ❤️
+    </p>
+
+    <p><b>Aku mencintaimu, selalu dan selamanya 💖</b></p>
+</div>
+
+<!-- GANTI LAGU -->
+<audio id="music" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// GANTI TANGGAL LAHIR (tahun, bulan-1, tanggal)
+var birthDate = new Date(2003, 2, 5);
+
+function openLetter(){
+    document.getElementById("cover").style.display="none";
+    document.getElementById("letter").classList.add("open");
+    document.getElementById("music").play();
+    calculateAge();
+    createHearts();
+    fireworks();
+}
+
+function calculateAge(){
+    var today = new Date();
+    var age = today.getFullYear() - birthDate.getFullYear();
+    document.getElementById("age").innerHTML = age;
+}
+
+function createHearts(){
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>{heart.remove();},5000);
+    },300);
+}
+
+function fireworks(){
+    setInterval(()=>{
+        let fire=document.createElement("div");
+        fire.classList.add("firework");
+        fire.style.left=Math.random()*100+"vw";
+        fire.style.top=Math.random()*80+"vh";
+        document.body.appendChild(fire);
+        setTimeout(()=>{fire.remove();},1000);
+    },800);
+}
+</script>
+
+</body>
+</html>
